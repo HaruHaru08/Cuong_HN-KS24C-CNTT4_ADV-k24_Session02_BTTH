@@ -15,6 +15,16 @@ function overdue(tasks, now) {
  * @returns {Array} danh sách việc sau khi lọc
  */
 function filterByStatus(tasks, status) {
-  throw new Error('Chưa làm');
+  const normalizedStatus = typeof status === 'string' ? status.trim().toLowerCase() : '';
+
+  if (normalizedStatus === 'active') {
+    return tasks.filter(t => t.done !== true);
+  }
+
+  if (normalizedStatus === 'done') {
+    return tasks.filter(t => t.done === true);
+  }
+
+  return [...tasks];
 }
 module.exports = { todayLocal, overdue, filterByStatus };
